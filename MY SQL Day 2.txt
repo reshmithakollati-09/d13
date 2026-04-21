@@ -1,0 +1,285 @@
+MySQL Shell 8.0.45
+
+Copyright (c) 2016, 2026, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  JS > \sql
+Switching to SQL mode... Commands end with ;
+ MySQL  SQL > \c root@localhost
+Creating a session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 12 (X protocol)
+Server version: 8.0.45 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:33060+ ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| college_db         |
+| d13                |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+8 rows in set (0.0108 sec)
+ MySQL  localhost:33060+ ssl  SQL > use d13;
+Default schema set to `d13`.
+Fetching global names, object names from `d13` for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  d13  SQL > show tables;
++---------------+
+| Tables_in_d13 |
++---------------+
+| appointments  |
+| blog          |
+| employee      |
+| employee1     |
+| employees     |
+| orders        |
+| products      |
+| students      |
+| user1         |
++---------------+
+9 rows in set (0.0034 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > desc products;
++-------+---------------+------+-----+---------+-------+
+| Field | Type          | Null | Key | Default | Extra |
++-------+---------------+------+-----+---------+-------+
+| pid   | int           | YES  |     | NULL    |       |
+| pname | varchar(50)   | YES  |     | NULL    |       |
+| price | decimal(10,2) | YES  |     | NULL    |       |
++-------+---------------+------+-----+---------+-------+
+3 rows in set (0.0036 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select * from products;
+Empty set (0.0092 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > alter table products add discount decimal(10,2);
+Query OK, 0 rows affected (0.1485 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  d13  SQL > alter table products add stock_quantity int;
+Query OK, 0 rows affected (0.0699 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  d13  SQL > select * from products;
+Empty set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > desc products;
++----------------+---------------+------+-----+---------+-------+
+| Field          | Type          | Null | Key | Default | Extra |
++----------------+---------------+------+-----+---------+-------+
+| pid            | int           | YES  |     | NULL    |       |
+| pname          | varchar(50)   | YES  |     | NULL    |       |
+| price          | decimal(10,2) | YES  |     | NULL    |       |
+| discount       | decimal(10,2) | YES  |     | NULL    |       |
+| stock_quantity | int           | YES  |     | NULL    |       |
++----------------+---------------+------+-----+---------+-------+
+5 rows in set (0.0047 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > desc employees;
++-----------+---------------+------+-----+---------+-------+
+| Field     | Type          | Null | Key | Default | Extra |
++-----------+---------------+------+-----+---------+-------+
+| eid       | int           | YES  |     | NULL    |       |
+| ename     | varchar(50)   | YES  |     | NULL    |       |
+| elocation | varchar(50)   | YES  |     | NULL    |       |
+| esalary   | decimal(10,2) | YES  |     | NULL    |       |
+| dept_name | varchar(50)   | YES  |     | NULL    |       |
++-----------+---------------+------+-----+---------+-------+
+5 rows in set (0.0041 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > alter table employees add bonus_percent decimal;
+Query OK, 0 rows affected (0.0349 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  d13  SQL > desc employees;
++---------------+---------------+------+-----+---------+-------+
+| Field         | Type          | Null | Key | Default | Extra |
++---------------+---------------+------+-----+---------+-------+
+| eid           | int           | YES  |     | NULL    |       |
+| ename         | varchar(50)   | YES  |     | NULL    |       |
+| elocation     | varchar(50)   | YES  |     | NULL    |       |
+| esalary       | decimal(10,2) | YES  |     | NULL    |       |
+| dept_name     | varchar(50)   | YES  |     | NULL    |       |
+| bonus_percent | decimal(10,0) | YES  |     | NULL    |       |
++---------------+---------------+------+-----+---------+-------+
+6 rows in set (0.0042 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select * from products;
+Empty set (0.0015 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select * from employees;
++-----+-------+-------------+----------+-----------+---------------+
+| eid | ename | elocation   | esalary  | dept_name | bonus_percent |
++-----+-------+-------------+----------+-----------+---------------+
+| 101 | Ravi  | Challapalli | 25000.00 | HR        |          NULL |
+| 102 | Bhumi | Mandepudi   | 50000.00 | HR        |          NULL |
+| 103 | Kanna | Hyd         | 95000.00 | HR        |          NULL |
++-----+-------+-------------+----------+-----------+---------------+
+3 rows in set (0.0016 sec)
+
+ MySQL  localhost:33060+ ssl  d13  SQL > INSERT INTO products (pid, pname, price, discount, stock_quantity) VALUES (101, 'Laptop', 55000, 10, 15), (102, 'Mobile Phone', 25000, 5, 30), (103, 'Headphones', 2000, 15, 50), (104, 'Smart Watch', 5000, 8, 25), (105, 'Keyboard', 1500, 12, 40);
+Query OK, 5 rows affected (0.0108 sec)
+
+Records: 5  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  d13  SQL > select * from products;
++-----+--------------+----------+----------+----------------+
+| pid | pname        | price    | discount | stock_quantity |
++-----+--------------+----------+----------+----------------+
+| 101 | Laptop       | 55000.00 |    10.00 |             15 |
+| 102 | Mobile Phone | 25000.00 |     5.00 |             30 |
+| 103 | Headphones   |  2000.00 |    15.00 |             50 |
+| 104 | Smart Watch  |  5000.00 |     8.00 |             25 |
+| 105 | Keyboard     |  1500.00 |    12.00 |             40 |
++-----+--------------+----------+----------+----------------+
+ MySQL  localhost:33060+ ssl  d13  SQL > select pid,pname,price,stock_quantity,price*stock_quantity as total_value from products;
++-----+--------------+----------+----------------+-------------+
+| pid | pname        | price    | stock_quantity | total_value |
++-----+--------------+----------+----------------+-------------+
+| 101 | Laptop       | 55000.00 |             15 |   825000.00 |
+| 102 | Mobile Phone | 25000.00 |             30 |   750000.00 |
+| 103 | Headphones   |  2000.00 |             50 |   100000.00 |
+| 104 | Smart Watch  |  5000.00 |             25 |   125000.00 |
+| 105 | Keyboard     |  1500.00 |             40 |    60000.00 |
++-----+--------------+----------+----------------+-------------+
+5 rows in set (0.0104 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select pid,pname,price,price-0.05 as sale_price from products;
++-----+--------------+----------+------------+
+| pid | pname        | price    | sale_price |
++-----+--------------+----------+------------+
+| 101 | Laptop       | 55000.00 |   54999.95 |
+| 102 | Mobile Phone | 25000.00 |   24999.95 |
+| 103 | Headphones   |  2000.00 |    1999.95 |
+| 104 | Smart Watch  |  5000.00 |    4999.95 |
+| 105 | Keyboard     |  1500.00 |    1499.95 |
++-----+--------------+----------+------------+
+5 rows in set (0.0259 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select pid,pname,price,price*1.10 as price_increase from products;
++-----+--------------+----------+----------------+
+| pid | pname        | price    | price_increase |
++-----+--------------+----------+----------------+
+| 101 | Laptop       | 55000.00 |     60500.0000 |
+| 102 | Mobile Phone | 25000.00 |     27500.0000 |
+| 103 | Headphones   |  2000.00 |      2200.0000 |
+| 104 | Smart Watch  |  5000.00 |      5500.0000 |
+| 105 | Keyboard     |  1500.00 |      1650.0000 |
++-----+--------------+----------+----------------+
+5 rows in set (0.0147 sec)
+  MySQL  localhost:33060+ ssl  d13  SQL > select pid,price,pid%2 as remainder from products;
++-----+----------+-----------+
+| pid | price    | remainder |
++-----+----------+-----------+
+| 101 | 55000.00 |         1 |
+| 102 | 25000.00 |         0 |
+| 103 |  2000.00 |         1 |
+| 104 |  5000.00 |         0 |
+| 105 |  1500.00 |         1 |
++-----+----------+-----------+
+5 rows in set (0.0195 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select * from products where pid%2=0;
++-----+--------------+----------+----------+----------------+
+| pid | pname        | price    | discount | stock_quantity |
++-----+--------------+----------+----------+----------------+
+| 102 | Mobile Phone | 25000.00 |     5.00 |             30 |
+| 104 | Smart Watch  |  5000.00 |     8.00 |             25 |
++-----+--------------+----------+----------+----------------+
+2 rows in set (0.0020 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select pid,pname,stock_quantity/4 as shared_stock from products;
++-----+--------------+--------------+
+| pid | pname        | shared_stock |
++-----+--------------+--------------+
+| 101 | Laptop       |       3.7500 |
+| 102 | Mobile Phone |       7.5000 |
+| 103 | Headphones   |      12.5000 |
+| 104 | Smart Watch  |       6.2500 |
+| 105 | Keyboard     |      10.0000 |
++-----+--------------+--------------+
+5 rows in set (0.0026 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select pid,pname,price-0.02 as profit_margin from products;
++-----+--------------+---------------+
+| pid | pname        | profit_margin |
++-----+--------------+---------------+
+| 101 | Laptop       |      54999.98 |
+| 102 | Mobile Phone |      24999.98 |
+| 103 | Headphones   |       1999.98 |
+| 104 | Smart Watch  |       4999.98 |
+| 105 | Keyboard     |       1499.98 |
++-----+--------------+---------------+
+5 rows in set (0.0019 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select pid,pname,price,((price*50)-100) as bulk_order from products;
++-----+--------------+----------+------------+
+| pid | pname        | price    | bulk_order |
++-----+--------------+----------+------------+
+| 101 | Laptop       | 55000.00 | 2749900.00 |
+| 102 | Mobile Phone | 25000.00 | 1249900.00 |
+| 103 | Headphones   |  2000.00 |   99900.00 |
+| 104 | Smart Watch  |  5000.00 |  249900.00 |
+| 105 | Keyboard     |  1500.00 |   74900.00 |
++-----+--------------+----------+------------+
+5 rows in set (0.0027 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > desc employees;
++---------------+---------------+------+-----+---------+-------+
+| Field         | Type          | Null | Key | Default | Extra |
++---------------+---------------+------+-----+---------+-------+
+| eid           | int           | YES  |     | NULL    |       |
+| ename         | varchar(50)   | YES  |     | NULL    |       |
+| elocation     | varchar(50)   | YES  |     | NULL    |       |
+| esalary       | decimal(10,2) | YES  |     | NULL    |       |
+| dept_name     | varchar(50)   | YES  |     | NULL    |       |
+| bonus_percent | decimal(10,0) | YES  |     | NULL    |       |
++---------------+---------------+------+-----+---------+-------+
+6 rows in set (0.0125 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select * from employees;
++-----+-------+-------------+----------+-----------+---------------+
+| eid | ename | elocation   | esalary  | dept_name | bonus_percent |
++-----+-------+-------------+----------+-----------+---------------+
+| 101 | Ravi  | Challapalli | 25000.00 | HR        |          NULL |
+| 102 | Bhumi | Mandepudi   | 50000.00 | HR        |          NULL |
+| 103 | Kanna | Hyd         | 95000.00 | HR        |          NULL |
++-----+-------+-------------+----------+-----------+---------------+
+3 rows in set (0.0021 sec)
+  MySQL  localhost:33060+ ssl  d13  SQL > update employees set bonus_percent=10 where eid=101;
+Query OK, 1 row affected (0.0223 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
+ MySQL  localhost:33060+ ssl  d13  SQL > update employees set bonus_percent=30 where eid=102;
+Query OK, 1 row affected (0.0142 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
+ MySQL  localhost:33060+ ssl  d13  SQL > update employees set bonus_percent=60 where eid=103;
+Query OK, 1 row affected (0.0126 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
+ MySQL  localhost:33060+ ssl  d13  SQL > select * from employees;
++-----+-------+-------------+----------+-----------+---------------+
+| eid | ename | elocation   | esalary  | dept_name | bonus_percent |
++-----+-------+-------------+----------+-----------+---------------+
+| 101 | Ravi  | Challapalli | 25000.00 | HR        |            10 |
+| 102 | Bhumi | Mandepudi   | 50000.00 | HR        |            30 |
+| 103 | Kanna | Hyd         | 95000.00 | HR        |            60 |
++-----+-------+-------------+----------+-----------+---------------+
+3 rows in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select eid,esalary,esalary+200 as total_compensation from employees;
++-----+----------+--------------------+
+| eid | esalary  | total_compensation |
++-----+----------+--------------------+
+| 101 | 25000.00 |           25200.00 |
+| 102 | 50000.00 |           50200.00 |
+| 103 | 95000.00 |           95200.00 |
++-----+----------+--------------------+
+3 rows in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select eid,esalary,(esalary*(bonus_percent/100)) as bonus_amount from employees;
++-----+----------+--------------+
+| eid | esalary  | bonus_amount |
++-----+----------+--------------+
+| 101 | 25000.00 |  2500.000000 |
+| 102 | 50000.00 | 15000.000000 |
+| 103 | 95000.00 | 57000.000000 |
++-----+----------+--------------+
+3 rows in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  d13  SQL > select eid,esalary,esalary*12 as annual_salary from employees;
++-----+----------+---------------+
+| eid | esalary  | annual_salary |
++-----+----------+---------------+
+| 101 | 25000.00 |     300000.00 |
+| 102 | 50000.00 |     600000.00 |
+| 103 | 95000.00 |    1140000.00 |
++-----+----------+---------------+
+3 rows in set (0.0016 sec)
